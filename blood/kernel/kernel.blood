@@ -1,0 +1,43 @@
+namespace kernel;
+
+// Zero marks points still inside at the iteration limit.
+// Escaped points carry an iteration count and six bits of interpolation.
+@inline
+pub fn escape(cx: f64, cy: f64, limit: u32, ship: bool) -> u16 {
+    let x: f64 = 0.0
+    let y: f64 = 0.0
+    let radius: f64 = 0.0
+    for iteration in 0..limit {
+        let xx = x * x
+        let yy = y * y
+        let product = x * y
+        let cross = if ship && product < 0.0 { -product } else { product }
+        x = xx - yy + cx
+        y = 2.0 * cross + cy
+
+        let next_radius = x * x + y * y
+        if next_radius > 4.0 {
+            let fraction = ((4.0 - radius) / (next_radius - radius) * 63.0).to_u32()
+            return (1 + iteration * 64 + fraction).to_u16()
+        }
+        radius = next_radius
+    }
+    0
+}
+
+pub fn render(mut pixels: [u16], width: u32, height: u32, left: f64, top: f64,
+              step: f64, limit: u32, ship: bool) -> u32 {
+    let count = width.to_u64() * height.to_u64()
+    if count > pixels.len || count > 4294967295u64 || limit == 0 || limit > 1023 {
+        return 0
+    }
+
+    for row in 0..height.to_u64() {
+        let cy = top + (row.to_f64() + 0.5) * step
+        for column in 0..width.to_u64() {
+            let cx = left + (column.to_f64() + 0.5) * step
+            pixels[row * width.to_u64() + column] = escape(cx, cy, limit, ship)
+        }
+    }
+    count.to_u32()
+}

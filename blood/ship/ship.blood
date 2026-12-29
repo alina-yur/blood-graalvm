@@ -1,0 +1,7 @@
+namespace ship;
+
+@export("render_frame")
+pub fn render_frame(mut pixels: [u16], width: u32, height: u32, left: f64,
+                     top: f64, step: f64, limit: u32) -> u32 {
+    kernel.render(mut pixels, width, height, left, top, step, limit, true)
+}

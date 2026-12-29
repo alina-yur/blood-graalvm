@@ -1,0 +1,8 @@
+Package {
+    name: "ship"
+    src: "."
+    entry: "ship.render_frame"
+    deps: [Dep { name: "kernel", caps: [] }]
+    caps: []
+    ffi: Ffi { symbols: ["render_frame"] }
+}

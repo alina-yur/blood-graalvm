@@ -1,0 +1,7 @@
+Package {
+    name: "smoke"
+    src: "."
+    entry: "smoke.add"
+    caps: []
+    ffi: Ffi { symbols: ["add"] }
+}

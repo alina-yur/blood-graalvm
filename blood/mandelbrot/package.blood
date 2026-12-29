@@ -1,0 +1,8 @@
+Package {
+    name: "mandelbrot"
+    src: "."
+    entry: "mandelbrot.render_frame"
+    deps: [Dep { name: "kernel", caps: [] }]
+    caps: []
+    ffi: Ffi { symbols: ["render_frame"] }
+}
