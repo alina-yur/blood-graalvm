@@ -40,3 +40,7 @@ Each fractal render uses one `render_frame` call and one bulk memory read. [Buil
 ```
 
 This calls a Blood export through GraalWasm and checks both rendered frames against reference checksums. Each fractal module is about 3 KB and has zero imports. [See the Wasm calls](src/main/java/demo/blood/Fractals.java#L69-L121)
+
+## License
+
+[Apache-2.0](LICENSE)
